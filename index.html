@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Image Gallery — Lightbox & Filters</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner wrap">
+      <h1>Image Gallery <span style="opacity:.7; font-weight:600">— Lightbox, Filters & Smooth Hover</span></h1>
+      <nav class="filters" aria-label="Category Filters">
+        <button class="btn" data-filter="all" data-active="true">All</button>
+        <button class="btn" data-filter="nature">Nature</button>
+        <button class="btn" data-filter="city">City</button>
+        <button class="btn" data-filter="people">People</button>
+        <button class="btn" data-filter="animals">Animals</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="search" role="search">
+        <input id="search" type="search" placeholder="Search captions… (e.g., forest, skyline, portrait)" aria-label="Search captions" />
+      </div>
+      <label class="chip" title="Toggle grayscale filter">
+        <input id="fx-grayscale" type="checkbox" /> Grayscale
+      </label>
+      <label class="chip" title="Toggle blur-on-hover">
+        <input id="fx-blur" type="checkbox" /> Blur on hover
+      </label>
+    </div>
+
+    <section class="gallery" id="gallery" aria-live="polite">
+      <figure class="anim" data-category="nature">
+        <img loading="lazy" src="https://picsum.photos/id/1018/600/450" alt="Misty forest" data-full="https://picsum.photos/id/1018/1600/1100" />
+        <figcaption class="caption">Misty forest at dawn — Nature</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="city">
+        <img loading="lazy" src="https://picsum.photos/id/1011/600/450" alt="City skyline" data-full="https://picsum.photos/id/1011/1600/1100" />
+        <figcaption class="caption">Golden hour skyline — City</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="people">
+        <img loading="lazy" src="https://picsum.photos/id/1005/600/450" alt="Portrait" data-full="https://picsum.photos/id/1005/1600/1100" />
+        <figcaption class="caption">Portrait in soft light — People</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="animals">
+        <img loading="lazy" src="https://picsum.photos/id/1025/600/450" alt="Puppy" data-full="https://picsum.photos/id/1025/1600/1100" />
+        <figcaption class="caption">Curious puppy — Animals</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="nature">
+        <img loading="lazy" src="https://picsum.photos/id/1020/600/450" alt="Mountain lake" data-full="https://picsum.photos/id/1020/1600/1100" />
+        <figcaption class="caption">Glacial lake reflections — Nature</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="city">
+        <img loading="lazy" src="https://picsum.photos/id/1031/600/450" alt="Street at night" data-full="https://picsum.photos/id/1031/1600/1100" />
+        <figcaption class="caption">Neon street — City</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="people">
+        <img loading="lazy" src="https://picsum.photos/id/1027/600/450" alt="Smiling person" data-full="https://picsum.photos/id/1027/1600/1100" />
+        <figcaption class="caption">Candid smile — People</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="animals">
+        <img loading="lazy" src="https://picsum.photos/id/1074/600/450" alt="Wild horse" data-full="https://picsum.photos/id/1074/1600/1100" />
+        <figcaption class="caption">Wild horse — Animals</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="nature">
+        <img loading="lazy" src="https://picsum.photos/id/1036/600/450" alt="Waterfall" data-full="https://picsum.photos/id/1036/1600/1100" />
+        <figcaption class="caption">Hidden waterfall — Nature</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="city">
+        <img loading="lazy" src="https://picsum.photos/id/1043/600/450" alt="Subway" data-full="https://picsum.photos/id/1043/1600/1100" />
+        <figcaption class="caption">Symmetry in subway — City</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="people">
+        <img loading="lazy" src="https://picsum.photos/id/1012/600/450" alt="Runner" data-full="https://picsum.photos/id/1012/1600/1100" />
+        <figcaption class="caption">Runner at sunrise — People</figcaption>
+      </figure>
+
+      <figure class="anim" data-category="animals">
+        <img loading="lazy" src="https://picsum.photos/id/433/600/450" alt="Parrot" data-full="https://picsum.photos/id/433/1600/1100" />
+        <figcaption class="caption">Colorful parrot — Animals</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image lightbox">
+    <div class="lb-inner">
+      <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+      <button class="nav prev" id="lbPrev" aria-label="Previous">◀</button>
+      <button class="nav next" id="lbNext" aria-label="Next">▶</button>
+      <div class="lb-media"><img id="lbImg" alt="" /></div>
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
+  <script src="java.js"></script>
+</body>
+</html>
